@@ -53,6 +53,8 @@
      Como as cores do site são todas explícitas, ele fica claro; o que o browser desenharia em escuro é desenhado aqui. */
   color-scheme: light dark;
 }
+/* No computador em modo escuro, o «light dark» punha a barra de deslocamento escura: fica com as cores da do modo claro. */
+@media (prefers-color-scheme: dark) { :root { scrollbar-color: #c1c1c1 #fafafa; } }
 @media (max-width: 860px) { :root { --topo: 62px; --raio: 20px; --raio-m: 16px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
