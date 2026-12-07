@@ -100,7 +100,7 @@ else {
     });
     t('a capa: o título é o h1 e a fotografia grande tem prioridade', () => { verdade(/<section class="capa">[\s\S]*?<h1>/.test(inicio)); verdade(/capa__foto--1">[\s\S]*?fetchpriority="high"/.test(inicio)); });
     t('«Vamos conversar?» leva ao Instagram (e o telemóvel abre a conversa)', () => verdade(/href="https:\/\/www\.instagram\.com\/terrazo_decor\/" data-ig="terrazo_decor"/.test(inicio)));
-    t('o modo escuro do Safari não escurece o site', () => verdade(inicio.includes('<meta name="color-scheme" content="light only">')));
+    t('o modo escuro (Safari, apps da Meta no Android) não escurece o site: «light dark», sem estilos escuros', () => verdade(inicio.includes('<meta name="color-scheme" content="light dark">')));
     t('a passagem entre páginas: em linha, antes da folha de estilos', () => verdade(inicio.indexOf('@view-transition') > 0 && inicio.indexOf('@view-transition') < inicio.indexOf('rel="stylesheet"')));
     t('os cartões não compram: a ficha é que tem o botão', () => { const l = ler('loja/index.html'); verdade(!/class="cartao[\s\S]{0,600}?<button/.test(l)); verdade(ler('pecas/wax-melts/index.html').includes('Juntar ao pedido')); });
     t('os preços: «desde 9,00 €» nas flower boxes, «Por encomenda» sem preço', () => {

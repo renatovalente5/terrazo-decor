@@ -48,7 +48,10 @@
   --sombra: 0 30px 60px -32px rgba(60, 40, 20, .38);
   --sombra-p: 0 16px 34px -22px rgba(60, 40, 20, .45);
   --mola: cubic-bezier(.2, .8, .2, 1);
-  color-scheme: light only;
+  /* «light dark» (aqui e na meta do layout), sem nenhum estilo escuro: o navegador das apps da Meta no Android,
+     com o telemóvel em modo escuro, escurece sozinho as páginas que só dizem «light» («only light» também não chega).
+     Como as cores do site são todas explícitas, ele fica claro; o que o browser desenharia em escuro é desenhado aqui. */
+  color-scheme: light dark;
 }
 @media (max-width: 860px) { :root { --topo: 62px; --raio: 20px; --raio-m: 16px; } }
 
@@ -342,6 +345,20 @@ mark.por-confirmar { background: #F1DDB4; color: var(--tinta); padding: 0 .3em; 
 .campo select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--tinta) 50%), linear-gradient(135deg, var(--tinta) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
 .campo :focus-visible { outline: 2px solid var(--caramelo); outline-offset: 1px; border-color: var(--caramelo); }
 .campo [aria-invalid="true"] { border-color: var(--erro); }
+/* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático: fica como no modo claro.
+   A pega da caixa de texto só se desenha no Safari, que a põe clara (quase invisível) no escuro; o Chromium mantém a
+   dele igual, e com esta regra dava-lhe uma caixa de 4 px (a pega desaparecia). */
+@media (prefers-color-scheme: dark) {
+  .campo input:-webkit-autofill, .campo input:-webkit-autofill:hover, .campo input:-webkit-autofill:focus,
+  .campo select:-webkit-autofill, .campo textarea:-webkit-autofill {
+    -webkit-text-fill-color: #000; caret-color: #000; box-shadow: inset 0 0 0 100vmax #e8f0fe;
+  }
+}
+@media (prefers-color-scheme: dark) { @supports (font: -apple-system-body) {
+  .campo textarea::-webkit-resizer {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%2386868D' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+  }
+} }
 input, select, textarea { font-size: max(16px, 1rem) !important; }
 .ficha__juntar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
 .quantidade { display: inline-flex; align-items: center; gap: 2px; min-height: 52px; padding: 0 4px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--fio-forte); }
@@ -556,6 +573,12 @@ input, select, textarea { font-size: max(16px, 1rem) !important; }
 .procura__linha { display: flex; gap: 8px; align-items: center; }
 .procura__campo { flex: 1; display: flex; align-items: center; gap: 10px; background: var(--branco); border: 1.5px solid var(--linha-campo); border-radius: 999px; padding: 0 16px; min-height: 52px; }
 .procura__campo input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px/1 var(--f-txt) !important; color: var(--tinta); }
+/* A cruz da procura desenhada aqui, na cor do texto: a do browser muda com o modo escuro do telemóvel. */
+.procura__campo input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-inline-start: 6px; cursor: pointer; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
 .procura__campo:focus-within { outline: 2px solid var(--caramelo); outline-offset: 2px; }
 .procura__resultados { overflow-y: auto; margin-top: 10px; }
 .procura__resultados ul { list-style: none; margin: 0; padding: 0; }
