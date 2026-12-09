@@ -1,6 +1,6 @@
 titulo: Resolução de litígios
 descricao: Como reclamar e a que centros de arbitragem de consumo pode recorrer.
-atualizado: 2026-11-17
+atualizado: 2026-12-09
 ---
 ## Fale primeiro connosco
 
@@ -17,7 +17,7 @@ Num litígio de consumo, pode recorrer a uma entidade de resolução alternativa
 - **TRIAVE** — Centro de Arbitragem de Conflitos de Consumo do Ave, Tâmega e Sousa: [triave.pt](https://www.triave.pt/)
 - **CIMAAL** — Centro de Informação, Mediação e Arbitragem do Algarve: [consumoalgarve.pt](https://consumoalgarve.pt/)
 - **CACC RAM** — Centro de Arbitragem de Conflitos de Consumo da Região Autónoma da Madeira: [madeira.gov.pt/cacc](https://www.madeira.gov.pt/cacc/)
-- **CIMARA** — Centro de Informação, Mediação e Arbitragem de Consumo da Região Açores: [ocimara.pt](https://ocimara.pt/)
+- **CIMARA** — Centro de Informação, Mediação e Arbitragem de Consumo da Região Açores
 - **CAUAL** — Centro de Arbitragem da Universidade Autónoma de Lisboa: [arbitragem.grupoautonoma.pt](https://arbitragem.grupoautonoma.pt/)
 - **CNIACC** — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo (para quem mora fora das áreas dos outros centros): [cniacc.pt](https://www.cniacc.pt/)
 
