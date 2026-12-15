@@ -300,6 +300,7 @@ const CONFIG_PRIVACIDADE = {
 const TRANSFERENCIA = { DPF: 'EUA: consta da lista do Data Privacy Framework (decisão de adequação da Comissão Europeia)', UE: 'Sem transferência: os dados ficam na União Europeia' };
 function destinatariosComExtras() {
   const html = destinatariosHtml(CONFIG_PRIVACIDADE);
+  if (!dominio) return html;   // a pré-visualização: o alojamento é a Cloudflare e o GitHub não aparece como destinatário
   const d = CATALOGO_DESTINATARIOS.github;
   const extra = `<tr><td>${esc(d.nome)}</td><td>${esc('código do site e publicação automática (GitHub Actions): não leva dados de clientes')}</td><td>${esc(d.pais)}</td><td>${esc(TRANSFERENCIA[d.transferencia] || 'Por confirmar')}</td></tr>`;
   return html.replace('</tbody>', `${extra}\n</tbody>`);
