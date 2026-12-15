@@ -3,7 +3,7 @@
 Proposta de site para a **Terrazo.Decor | Presentes & Lifestyle** (a Sara, [@terrazo_decor](https://www.instagram.com/terrazo_decor/)):
 flower boxes com nome, velas e Wax Melts em cera vegetal, coffrets e peças em Jesmonite, feitos à mão.
 
-Pré-visualização: **https://renatovalente5.github.io/terrazo-decor/** (fechada ao Google até haver domínio).
+Pré-visualização (fechada ao Google até haver domínio): num Worker da Cloudflare só de ficheiros (`terrazo-decor-site`, desde 14 dez 2026); o endereço está na variável `SITE_URL` do repositório.
 
 ## Como está feito
 

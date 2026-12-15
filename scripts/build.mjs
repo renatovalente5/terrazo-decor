@@ -6,7 +6,8 @@
 // as imagens do scripts/imagens.py, a biblioteca legal-comum e as guardas do fim.
 //
 //   node scripts/build.mjs                         local, em http://localhost:4992/
-//   node scripts/build.mjs --base=/terrazo-decor   pré-visualização no GitHub Pages
+//   SITE_URL=https://… node scripts/build.mjs      pré-visualização na raiz de um Worker da Cloudflare (o CI;
+//                                                  o endereço está na variável SITE_URL do repositório)
 //   node scripts/build.mjs --dominio               o domínio ANTES de abrir: na raiz, com o _headers,
 //                                                  mas fechado aos motores de busca
 //   node scripts/build.mjs --producao              o domínio aberto: aos motores de busca, e RECUSA
@@ -42,7 +43,8 @@ const semImagens = args.includes('--sem-imagens');
 // O domínio ainda não existe (a Sara ainda não o escolheu): o canonical, o sitemap e os cartões de partilha
 // seguem-no quando houver. Até lá, a pré-visualização.
 const DOMINIO = process.env.DOMINIO || 'terrazodecor.pt';
-const ORIGEM = dominio ? `https://${DOMINIO}` : (base ? 'https://renatovalente5.github.io' : 'http://localhost:4992');
+// A pré-visualização vive na raiz de um Worker da Cloudflare (desde 14 dez 2026); o endereço vem do ambiente (SITE_URL).
+const ORIGEM = dominio ? `https://${DOMINIO}` : (process.env.SITE_URL ? process.env.SITE_URL.replace(/\/$/, '') : base ? 'https://renatovalente5.github.io' : 'http://localhost:4992');
 
 const erros = [];
 const avisos = [];
@@ -290,7 +292,7 @@ function identificacao() {
 }
 
 const CONFIG_PRIVACIDADE = {
-  alojamento: dominio ? 'cloudflare' : 'github-pages', dns: dominio ? 'cloudflare' : undefined, email: site.contactos.email ? 'google' : undefined,
+  alojamento: 'cloudflare', dns: dominio ? 'cloudflare' : undefined, email: site.contactos.email ? 'google' : undefined,
   instagram: Boolean(site.contactos.instagram), facebookPage: Boolean(site.contactos.facebook), whatsapp: Boolean(site.contactos.whatsapp),
   manutencao: { nome: 'Renato Valente', papel: 'subcontratante' },
   repositorioPublico: true,
@@ -298,7 +300,6 @@ const CONFIG_PRIVACIDADE = {
 const TRANSFERENCIA = { DPF: 'EUA: consta da lista do Data Privacy Framework (decisão de adequação da Comissão Europeia)', UE: 'Sem transferência: os dados ficam na União Europeia' };
 function destinatariosComExtras() {
   const html = destinatariosHtml(CONFIG_PRIVACIDADE);
-  if (!dominio) return html;   // no GitHub Pages o GitHub já lá está, como alojamento
   const d = CATALOGO_DESTINATARIOS.github;
   const extra = `<tr><td>${esc(d.nome)}</td><td>${esc('código do site e publicação automática (GitHub Actions): não leva dados de clientes')}</td><td>${esc(d.pais)}</td><td>${esc(TRANSFERENCIA[d.transferencia] || 'Por confirmar')}</td></tr>`;
   return html.replace('</tbody>', `${extra}\n</tbody>`);
@@ -480,4 +481,4 @@ for (const c of categorias.filter((k) => !categoriasComPecas.includes(k))) {
 if (problemas.length) parar(`A publicação parou: o site saiu com ${problemas.length} problemas.`, [...new Set(problemas)].slice(0, 60).map((p) => `Gerador: ${p}`), { tecnico: true });
 
 for (const a of avisos) console.warn(`  ! ${a}`);
-console.log(`site: ${saidas.length} páginas em ${path.relative(RAIZ, SAIDA) || '.'}/ (${producao ? `produção, ${DOMINIO}` : dominio ? `${DOMINIO}, ainda fechado aos motores de busca` : base ? `pré-visualização, ${ORIGEM}${base}/` : 'local'}), ${produtos.length} peças, ${categoriasComPecas.length} categorias, ${colecoes.length} coleções, hoje ${hoje}`);
+console.log(`site: ${saidas.length} páginas em ${path.relative(RAIZ, SAIDA) || '.'}/ (${producao ? `produção, ${DOMINIO}` : dominio ? `${DOMINIO}, ainda fechado aos motores de busca` : (base || process.env.SITE_URL) ? `pré-visualização, ${ORIGEM}${base}/` : 'local'}), ${produtos.length} peças, ${categoriasComPecas.length} categorias, ${colecoes.length} coleções, hoje ${hoje}`);
