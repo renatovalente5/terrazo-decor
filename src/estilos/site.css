@@ -534,10 +534,11 @@ input, select, textarea { font-size: max(16px, 1rem) !important; }
 .rodape__encomendas li { display: flex; gap: 10px; align-items: center; padding: 4px 0; }
 .rodape__ico { width: 28px; height: 28px; border-radius: 50%; background: var(--linho); display: grid; place-items: center; flex: none; color: var(--tinta); }
 .rodape__ico .i { width: 15px; height: 15px; }
-.rodape__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 0 calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid var(--fio); font-size: 13.5px; color: var(--tinta-2); }
+.rodape__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 0 22px; border-top: 1px solid var(--fio); font-size: 13.5px; color: var(--tinta-2); }
 .rodape__legal p { margin: 0; }
 .rodape__legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
 .rodape__legal a { display: inline-flex; align-items: center; min-height: 32px; }
+.assinatura-rd { font-size: 13.5px; color: var(--tinta-2); }
 @media (hover: hover) and (pointer: fine) { .rodape__legal a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; } }
 @media (max-width: 980px) {
   .rodape__grelha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -550,6 +551,7 @@ input, select, textarea { font-size: max(16px, 1rem) !important; }
   .rodape__encomendas { grid-column: 1 / -1; }
   .rodape__legal { flex-direction: column; align-items: flex-start; }
   .rodape__legal ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .rodape__legal .lr-discreto { white-space: normal; } /* a 320 px não cabia na coluna e a página deslizava para o lado */
 }
 
 /* ---------------------------------------------------------------- menu do telemóvel */
@@ -625,3 +627,14 @@ input, select, textarea { font-size: max(16px, 1rem) !important; }
   @keyframes sair { to { opacity: 0; } }
   @keyframes entrar-pagina { from { opacity: 0; translate: 0 12px; } }
 }
+
+/* ——— assinatura-r-digital 1.0.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */

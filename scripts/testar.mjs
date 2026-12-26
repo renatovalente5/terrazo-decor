@@ -9,6 +9,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as R from '../src/lib/regras.mjs';
 import * as P from '../src/templates/paginas.mjs';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0;
@@ -87,6 +88,7 @@ else {
     t('o rodapé: «© ano Terrazo.Decor», sem NIF nem morada', () => {
       const rod = inicio.slice(inicio.indexOf('<footer'), inicio.indexOf('</footer>'));
       verdade(/© \d{4} Terrazo\.Decor/.test(rod)); verdade(!/NIF|\d{4}-\d{3}/.test(rod), 'o rodapé tem dados da empresa');
+      verdade(!conferirAssinatura(inicio).length, conferirAssinatura(inicio).join('; '));
       verdade(rod.includes('<!-- legal-comum:livro '), 'falta o Livro de Reclamações');
     });
     t('o início: a capa, a coleção, a montra, os nomes, os aromas e a Sara', () => {

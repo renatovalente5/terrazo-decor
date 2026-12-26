@@ -5,6 +5,7 @@
 import { esc } from './util.mjs';
 import { sprite, ico } from './icones.mjs';
 import { logo, livroBotao, miniatura } from './componentes.mjs';
+import { assinatura as assinaturaRDigital } from '../assinatura-r-digital.mjs';
 
 /* As páginas do cabeçalho: as mesmas em todas as páginas, com a actual marcada. */
 const PRINCIPAIS = [['/loja/', 'Loja'], ['/colecoes/', 'Coleções'], ['/sobre/', 'Sobre']];
@@ -155,6 +156,7 @@ function rodape(ctx) {
       <li>${livroBotao()}</li>
     </ul>
   </div>
+  ${assinaturaRDigital()}
 </footer>`;
 }
 
