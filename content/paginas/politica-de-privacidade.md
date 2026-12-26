@@ -1,6 +1,6 @@
 titulo: Política de privacidade
 descricao: Que dados pessoais tratamos, para quê e por quanto tempo. Os pedidos seguem pelo Instagram: este site não guarda nada do que escreve.
-atualizado: 2026-11-17
+atualizado: 2026-12-26
 ---
 ## Quem trata os seus dados
 
